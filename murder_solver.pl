@@ -45,13 +45,30 @@ handle(5) :- writeln('Goodbye.').
 % =========================================
 
 load_puzzle :-
-    ( exists_file('puzzle_data.pl') ->
+    nl,
+    writeln('Choose a story to load:'),
+    writeln('1. story1'),
+    writeln('2. story2'),
+    writeln('3. story3'),
+    writeln('4. story4'),
+    read(Choice),
+    story_file(Choice, File),
+    !,
+    ( exists_file(File) ->
         retract_all_data,
-        consult('puzzle_data.pl'),
-        writeln('Puzzle loaded.')
+        consult(File),
+        format('Puzzle loaded from ~w.~n', [File])
     ;
-        writeln('Missing puzzle_data.pl')
+        format('Missing ~w~n', [File])
     ).
+
+load_puzzle :-
+    writeln('Invalid selection. Please choose 1, 2, 3, or 4.').
+
+story_file(1, 'story1.pl').
+story_file(2, 'story2.pl').
+story_file(3, 'story3.pl').
+story_file(4, 'story4.pl').
 
 % =========================================
 % Show Facts
