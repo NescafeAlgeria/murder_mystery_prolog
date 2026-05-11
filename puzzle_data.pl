@@ -1,64 +1,20 @@
-% =========================================
-% Suspects
-% =========================================
+suspect(milton).
+suspect(alice).
 
-suspect(clyde).
-suspect(roxanne).
+victim(isaac).
 
-% =========================================
-% Victim
-% =========================================
+crime_scene(fitness_center).
 
-victim(jim).
+location(isaac, fitness_center).
+location(milton, fitness_center).
+location(alice, fitness_center).
 
-% =========================================
-% Crime Scene
-% =========================================
+motive(milton, silencing).
+motive(alice, revenge).
 
-crime_scene(wrestling_ring).
+cause_of_death(isaac, shotgun).
 
-% =========================================
-% Opportunity / Presence
-% =========================================
+has_access(milton, shotgun).
+has_access(alice, shotgun).
 
-location(roxanne, wrestling_ring).
-
-% Clyde was not explicitly placed at the crime scene
-% so we omit:
-% location(clyde, wrestling_ring).
-
-% =========================================
-% Motives
-% =========================================
-
-motive(clyde, revenge).
-
-motive(roxanne, revenge).
-
-% =========================================
-% Cause of Death
-% =========================================
-
-cause_of_death(jim, bleach).
-
-% =========================================
-% Weapon Access
-% =========================================
-
-has_access(clyde, bleach).
-has_access(roxanne, bleach).
-
-% =========================================
-% Suspicious Behavior
-% =========================================
-
-lied(roxanne).
-
-% Roxanne initially avoided mentioning
-% the pharmacy purchase until prompted.
-
-% =========================================
-% Ground Truth
-% =========================================
-
-gold_truth(roxanne).
+gold_truth(alice).
