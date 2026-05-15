@@ -1,0 +1,17 @@
+suspect(Person).
+victim(Person).
+crime_scene(Location).
+location(Person, Location).
+motive(Person, MotiveType).
+
+MotiveType: inheritance
+            revenge
+            financial_gain
+            silencing
+
+cause_of_death(Victim, Weapon).
+has_access(Person, Weapon).
+fled(Person).
+lied(Person).
+verified_alibi(Person).
+gold_truth(Person).
